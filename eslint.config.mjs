@@ -5,6 +5,13 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // R3F idiom: three.js objects (materials, uniforms, cameras) are mutated
+    // imperatively inside useFrame, outside React's render cycle. The React
+    // Compiler immutability rule can't model that, so it's scoped off here only.
+    files: ["src/components/three/**/*.{ts,tsx}"],
+    rules: { "react-hooks/immutability": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

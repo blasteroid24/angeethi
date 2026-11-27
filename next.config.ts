@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Fully static site: `pnpm build` emits ./out, deployable to any static host.
+  output: "export",
+  images: { unoptimized: true },
+  reactStrictMode: true,
   turbopack: {
     rules: {
       "*.css": {
